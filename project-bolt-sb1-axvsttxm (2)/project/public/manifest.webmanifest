@@ -1,0 +1,17 @@
+{
+  "name": "Kizuna",
+  "short_name": "Kizuna",
+  "description": "Bonded by stories — AI character chat",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b0d13",
+  "theme_color": "#C81D3A",
+  "icons": [
+    {
+      "src": "/crest.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

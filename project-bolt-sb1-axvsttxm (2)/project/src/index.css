@@ -1,0 +1,97 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Cairo:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  background: #0b0d13;
+  color: #e8ebf2;
+  font-family: 'Outfit', 'Cairo', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+[dir='rtl'] body {
+  font-family: 'Cairo', 'Outfit', system-ui, sans-serif;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #2a3145 transparent;
+}
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+*::-webkit-scrollbar-thumb {
+  background: #2a3145;
+  border-radius: 99px;
+}
+
+@layer components {
+  .glass {
+    @apply bg-ink-800/60 border border-white/[0.07] backdrop-blur-xl;
+  }
+  .glass-strong {
+    @apply bg-ink-850/90 border border-white/[0.08] backdrop-blur-2xl;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl bg-crimson px-5 py-2.5 text-sm font-semibold text-white transition-all duration-200 hover:bg-crimson-soft hover:shadow-glowCrimson active:scale-[0.97] disabled:opacity-40 disabled:pointer-events-none;
+  }
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-b from-gold-soft to-gold px-5 py-2.5 text-sm font-semibold text-ink-950 transition-all duration-200 hover:shadow-glowGold hover:brightness-105 active:scale-[0.97] disabled:opacity-40 disabled:pointer-events-none;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-2 text-sm font-medium text-mist-bright transition-all duration-200 hover:bg-white/[0.09] active:scale-[0.97];
+  }
+  .field {
+    @apply w-full rounded-2xl border border-white/10 bg-ink-900/80 px-4 py-3 text-sm text-mist-bright placeholder:text-mist/40 outline-none transition-colors duration-200 focus:border-cherry/60 focus:bg-ink-800;
+  }
+  .tag-pill {
+    @apply inline-flex items-center rounded-full border border-white/15 bg-white/[0.06] px-2.5 py-1 text-[10px] font-medium tracking-wide text-mist-bright/90 backdrop-blur-sm;
+  }
+  .card-frame {
+    @apply overflow-hidden rounded-3xl border border-white/[0.08] bg-ink-800 shadow-glass transition-all duration-300 hover:-translate-y-1 hover:border-cherry/40 hover:shadow-glowGold;
+  }
+}
+
+.text-gold-grad {
+  background: linear-gradient(120deg, #F3DDB8, #E7C894 45%, #D9536F);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.petal {
+  position: absolute;
+  top: -24px;
+  background: radial-gradient(circle at 30% 30%, #F6C6D3, #E891AC 60%, #D9536F);
+  border-radius: 100% 0 100% 0;
+  opacity: 0.7;
+  animation-name: petalFall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes petalFall {
+  0% {
+    transform: translateY(-4vh) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(108vh) translateX(var(--sway, 30px)) rotate(480deg);
+    opacity: 0;
+  }
+}
+
+.mask-fade-b {
+  mask-image: linear-gradient(to bottom, black 55%, transparent 100%);
+}
